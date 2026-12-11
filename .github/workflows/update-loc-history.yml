@@ -1,12 +1,17 @@
 name: Update LOC History
 
 on:
+  push:
+    branches: [main]
+    paths: [repos.txt]
   schedule:
     - cron: "0 0 * * *" # Runs daily at midnight
   workflow_dispatch: # Allows manual trigger
 
 permissions:
   contents: write
+
+concurrency: update-loc-history
 
 jobs:
   update-everything:
