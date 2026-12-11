@@ -3,7 +3,7 @@ name: Update LOC History
 on:
   push:
     branches: [main]
-    paths: [repos.txt]
+    paths: [repos.txt, .github/workflows/update-loc-history.yml]
   schedule:
     - cron: "0 0 * * *" # Runs daily at midnight
   workflow_dispatch: # Allows manual trigger
@@ -23,9 +23,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v6
         with:
-          python-version: '3.9'
+          python-version: '3.13'
 
       - name: Install Python Dependencies
         run: |
